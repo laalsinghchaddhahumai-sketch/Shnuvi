@@ -1,3 +1,4 @@
+
 name: SHNUVI Android APK
 
 on:
@@ -17,8 +18,13 @@ jobs:
           channel: stable
 
       - name: Create Flutter Project
+        run: flutter create --org com.shnuvi shnuvi
+
+      - name: Add SHNUVI App Code
+        run: cp lib/main.dart shnuvi/lib/main.dart
+
+      - name: Build APK
         run: |
-          flutter create --org com.shnuvi shnuvi
           cd shnuvi
           flutter build apk --release
 
